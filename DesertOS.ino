@@ -1,8 +1,7 @@
-// #include "src/lib/libepdbase/DEV_Config.h"
-// #include "src/lib/libepdbase/EPD_3in52.h"
-// #include "src/lib/libepdbase/GUI_Paint.h"
-#include "src/lib/libepdx/epdbasic/imagedata.h"
-#include "src/lib/libepdx/libepdx.h"
+#include "src/lib/libepd/DEV_Config.h"
+#include "src/lib/libepd/EPD_3in52.h"
+#include "src/lib/libepd/GUI_Paint.h"
+#include "src/lib/libepd/imagedata.h"
 
 #include <stdlib.h>
 
