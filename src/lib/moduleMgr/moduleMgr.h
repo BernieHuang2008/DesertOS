@@ -24,7 +24,7 @@ namespace DesertOS
         EventListener *next;
     };
     void chainlist_add_after(EventListener *thisNode, EventListener *newNode);
-    void chainlist_add_before(EventListener *thisNode, EventListener *newNode);
+    // void chainlist_add_before(EventListener *thisNode, EventListener *newNode);
     void chainlist_remove(EventListener *thisNode);
 
     void addListener(EventListener *listener);

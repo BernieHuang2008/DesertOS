@@ -76,16 +76,16 @@ void DesertOS::chainlist_add_after(EventListener *thisNode, EventListener *newNo
     thisNode->next = newNode;
 }
 
-void DesertOS::chainlist_add_before(EventListener *thisNode, EventListener *newNode)
-{
-    newNode->prev = thisNode->prev;
-    newNode->next = thisNode;
-    if (thisNode->prev != nullptr)
-    {
-        thisNode->prev->next = newNode;
-    }
-    thisNode->prev = newNode;
-}
+// void DesertOS::chainlist_add_before(EventListener *thisNode, EventListener *newNode)
+// {
+//     newNode->prev = thisNode->prev;
+//     newNode->next = thisNode;
+//     if (thisNode->prev != nullptr)
+//     {
+//         thisNode->prev->next = newNode;
+//     }
+//     thisNode->prev = newNode;
+// }
 
 void DesertOS::chainlist_remove(EventListener *thisNode)
 {
