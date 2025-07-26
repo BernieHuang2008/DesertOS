@@ -9,6 +9,9 @@ namespace DesertOS::Settings
     extern int INPUT_THRESHOLD;
     extern int SPACE_THRESHOLD;
     extern bool USUAL_INPUT;
+
+    /* EPD */
+    extern int AUTO_GC_INTERVAL;
 }
 
 #endif

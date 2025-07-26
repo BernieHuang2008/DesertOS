@@ -8,4 +8,7 @@ namespace DesertOS::Settings
     int INPUT_THRESHOLD = 10; // Threshold for classifying dot/dash. -1 for auto-cluster
     int SPACE_THRESHOLD = 11; // Threshold for classifying space. -1 for auto-cluster
     bool USUAL_INPUT;         // 习惯数据, 1 for '-', 0 for '.'
+    
+    /* EPD */
+    int AUTO_GC_INTERVAL = 24; // (times), how often to refresh the EPD in GC mode
 }
