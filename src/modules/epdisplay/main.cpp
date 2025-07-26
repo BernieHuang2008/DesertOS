@@ -4,17 +4,16 @@
 
 #include "src/lib/libepd/DEV_Config.h"
 #include "src/lib/libepd/EPD_3in52.h"
-#include "src/lib/libepd/GUI_Paint.h"
 #include "src/lib/libepd/imagedata.h"
 
 namespace M_EPDisplay {
     int autorefresh_counter;
 
-    void epdisplay_update(void* data) {
+    void epdisplay_refresh(void* data) {
         int mode = *((int*)data); // MODE: 0=GC, 1=DU, 2=AUTO
 
-
         if (mode == 2) {    // AUTO mode
+            Debug("[EPDisplay] Refresh mode: AUTO(%d): ", autorefresh_counter);
             autorefresh_counter++;
             if (autorefresh_counter >= DesertOS::Settings::AUTO_GC_INTERVAL) {
                 autorefresh_counter = 0;
@@ -27,17 +26,21 @@ namespace M_EPDisplay {
         switch (mode) {
             case 0: // GC mode
                 Debug("[EPDisplay] Refresh mode: GC");
+                EPD_3IN52_lut_GC();
                 break;
             case 1: // DU mode
                 Debug("[EPDisplay] Refresh mode: DU");
+                EPD_3IN52_lut_DU();
                 break;
         }
+
+        EPD_3IN52_refresh();
     }
 }
 
 namespace M_EPDisplay {
     DesertOS::EventListener listeners[] = {
-        {DesertOS::Event::EPDISPLAY_UPDATE, epdisplay_update, nullptr, nullptr}
+        {DesertOS::Event::EPDISPLAY_REFRESH, epdisplay_refresh, nullptr, nullptr}
     };
 
     void init() {

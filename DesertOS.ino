@@ -1,6 +1,6 @@
 #include "src/lib/libepd/DEV_Config.h"
 #include "src/lib/libepd/EPD_3in52.h"
-#include "src/lib/libepd/GUI_Paint.h"
+#include "src/lib/libcanvas/GUI_Paint.h"
 #include "src/lib/libepd/imagedata.h"
 
 #include "src/lib/moduleMgr/moduleMgr.h"

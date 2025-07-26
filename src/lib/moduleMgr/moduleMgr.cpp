@@ -18,7 +18,7 @@ void DesertOS::removeListener(EventListener *listener)
 {
     chainlist_remove(listener);
 }
-#include <cstdio>
+
 /* Module Load/Unload */
 void DesertOS::loadModule(Module *module)
 {
