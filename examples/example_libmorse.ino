@@ -12,11 +12,11 @@ short sample_len = 0;
 unsigned long last_process_time;
 int zero_counter = 0;
 
-const int INPUT_INTERVAL = 20;  // ms
-const int END_ZERO_TIME = 1500; // ms
+const int DesertOS::Settings::INPUT_INTERVAL = 20;  // ms
+const int DesertOS::Settings::END_ZERO_TIME = 1500; // ms
 
 // auto calculated const
-const int END_ZERO_CNT = END_ZERO_TIME / INPUT_INTERVAL;
+const int END_ZERO_CNT = DesertOS::Settings::END_ZERO_TIME / DesertOS::Settings::INPUT_INTERVAL;
 
 void setup()
 {
@@ -28,7 +28,7 @@ void setup()
 void loop()
 {
 
-    if (millis() - last_process_time > INPUT_INTERVAL)
+    if (millis() - last_process_time > DesertOS::Settings::INPUT_INTERVAL)
     {
         buttonState = digitalRead(BUTTON_PIN);
         data1[sample_len++] = buttonState;
