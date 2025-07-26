@@ -1,7 +1,7 @@
 #include "main.h"
 #include "src/lib/libmorse/libmorse.h"
 #include "morse_listen.h"
-#include "debug.h"
+#include "src/debug.h"
 
 namespace M_MorseListen {
     DesertOS::EventListener ChooseableListeners[] = {

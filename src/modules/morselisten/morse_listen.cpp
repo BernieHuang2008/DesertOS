@@ -1,7 +1,7 @@
 #include "src/lib/libmorse/libmorse.h"
 #include "morse_listen.h"
 #include "src/settings.h"
-#include "debug.h"
+#include "src/debug.h"
 #include <iostream>
 using namespace std;
 

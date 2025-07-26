@@ -1,5 +1,6 @@
 #include "main.h"
 #include "src/lib/libmorse/libmorse.h"
+#include "src/debug.h"
 
 namespace M_MorseCmd {
     void morse_callback(void* data) {
