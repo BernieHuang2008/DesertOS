@@ -36,12 +36,14 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
-#include "fonts.h"
+#include "libfont.h"
+#include "font12.h"
 
 // 
 //  Font data for Courier New 12pt
 // 
 
+// TODO
 const uint8_t Font12_Table[] = 
 {
 	// @0 ' ' (7 pixels wide)
@@ -1375,7 +1377,7 @@ const uint8_t Font12_Table[] =
 	0x00, //        
 };
 
-sFONT Font12 = {
+FontDescriptor Font12 = {
   Font12_Table,
   7, /* Width */
   12, /* Height */

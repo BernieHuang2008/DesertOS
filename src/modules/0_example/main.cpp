@@ -4,9 +4,9 @@
 namespace M_Example {
 }
 
-namespace M_MorseCmd {
+namespace M_Example {
     DesertOS::EventListener listeners[] = {
-        {DesertOS::Event::ON_MORSE_INPUT, morse_callback, nullptr, nullptr}
+        {DesertOS::Event::ON_MORSE_INPUT, nullptr, nullptr, nullptr}
     };
 
     void init() {

@@ -13,6 +13,8 @@ namespace DesertOS
         __length
     };
     void triggerEvent(Event eventType, void* data);
+    void triggerEvent(Event eventType, int data);
+    void triggerEvent(Event eventType);
 
 
     /* Listener */

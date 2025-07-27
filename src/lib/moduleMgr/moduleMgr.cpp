@@ -50,7 +50,7 @@ void DesertOS::unloadModule(Module *module)
 }
 
 /* Trigger Event */
-void DesertOS::triggerEvent(Event eventType, void* data)
+void DesertOS::triggerEvent(Event eventType, void *data)
 {
     EventListener *listener = &listenerListHead[eventType];
     while (listener != nullptr)
@@ -62,6 +62,14 @@ void DesertOS::triggerEvent(Event eventType, void* data)
         }
         listener = listener->next; // Move to the next listener
     }
+}
+void DesertOS::triggerEvent(Event eventType, int data)
+{
+    triggerEvent(eventType, &data);
+}
+void DesertOS::triggerEvent(Event eventType)
+{
+    triggerEvent(eventType, nullptr);
 }
 
 /* Chain List */
