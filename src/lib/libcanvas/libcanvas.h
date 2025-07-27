@@ -6,7 +6,11 @@
 namespace libcanvas
 {
     // Enums for canvas properties
-    enum Color { BLACK=0, WHITE=1};
+    enum Color
+    {
+        BLACK = 0,
+        WHITE = 1
+    };
 
     // Forward declarations
     class Canvas;
@@ -22,7 +26,7 @@ namespace libcanvas
         Canvas();
         Canvas(int width, int height);
         ~Canvas();
-        
+
         void initialize(int width, int height);
         bool isInitialized() const;
         void upload();
@@ -34,11 +38,11 @@ namespace libcanvas
     {
     private:
         Canvas *_canvas;
-        
+
         // Private path state variables
         bool _pathStarted;
         float _currentX, _currentY;
-        
+
         // Helper methods
         void _setPixel(int x, int y, bool value);
         void _setPixelByte(int x, int y, uint8_t value);
@@ -75,7 +79,7 @@ namespace libcanvas
 
         // 3. Shape-related methods (direct drawing)
         void clearRect(int x, int y, int width, int height);
-        void drawImage(Canvas *image, int dx, int dy, int sx, int sy, int sw, int sh) {
+        void drawImage(Canvas *image, int dx, int dy, int sx, int sy, int sw, int sh);
         void drawImage(Canvas *image, int dx, int dy);
         void fill();
         void fillRect(int x, int y, int width, int height);
@@ -87,8 +91,8 @@ namespace libcanvas
         float *getLineDash(int *count);
     };
 
-    Canvas* rotate(Canvas *canvas, int angle);
-    Canvas* scale(Canvas *canvas, float scaleX, float scaleY);
+    Canvas *rotate(Canvas *canvas, int angle);
+    Canvas *scale(Canvas *canvas, float scaleX, float scaleY);
 };
 
 #endif

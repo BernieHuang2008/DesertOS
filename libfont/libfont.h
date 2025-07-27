@@ -3,6 +3,8 @@
 
 #include "src/lib/libcanvas/libcanvas.h"
 
+#include <string.h>
+
 struct FontDescriptor {    
   const uint8_t *table;
   int Width;
