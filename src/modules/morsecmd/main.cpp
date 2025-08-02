@@ -1,7 +1,9 @@
 #include "main.h"
 #include "src/lib/libmorse/libmorse.h"
 #include "src/lib/libcanvas/libcanvas.h"
+#include "src/lib/libfont/libfont.h"
 #include "src/debug.h"
+#include <SD.h>
 
 #include "src/lib/libepd/DEV_Config.h"
 #include "src/lib/libepd/EPD_3in52.h"
@@ -23,8 +25,13 @@ namespace M_MorseCmd
                 libcanvas::Canvas canvas;
                 canvas.initialize(EPD_3IN52_WIDTH, EPD_3IN52_HEIGHT);
                 auto ctx = canvas.getContext2D();
-                ctx->fillStyle = libcanvas::Color::BLACK;
-                ctx->fillRect(10, 10, 100, 100);
+
+                wstring str = L"黄瓜你好你好你很好";
+                libcanvas::Canvas c2;
+                c2 = renderFontString(getFontDescriptor("GFT16"), str);
+                ctx->drawImage(&c2, 0, 0);
+                // ctx->fillStyle = libcanvas::Color::BLACK;
+                // ctx->fillText(str, 0, 0, -1);
                 canvas.upload();
                 DesertOS::triggerEvent(DesertOS::Event::EPDISPLAY_REFRESH, 0);
             }
@@ -39,6 +46,7 @@ namespace M_MorseCmd
 
     void init()
     {
+        SD.begin();
     }
 
     void deinit()

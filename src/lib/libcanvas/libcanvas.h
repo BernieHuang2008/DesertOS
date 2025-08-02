@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <string>
 
+using namespace std;
+
 namespace libcanvas
 {
     // Enums for canvas properties
@@ -28,6 +30,7 @@ namespace libcanvas
         ~Canvas();
 
         void initialize(int width, int height);
+        void initialize2(int width, int height);
         bool isInitialized() const;
         void upload();
 
@@ -75,6 +78,8 @@ namespace libcanvas
 
         // 2. Text-related methods
         void fillText(const char *text, int x, int y, int maxWidth = -1);
+        void fillText(string text, int x, int y, int maxWidth = -1);
+        void fillText(wstring text, int x, int y, int maxWidth = -1);
         void strokeText(const char *text, int x, int y, int maxWidth = -1);
 
         // 3. Shape-related methods (direct drawing)

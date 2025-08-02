@@ -12,3 +12,10 @@ namespace DesertOS::Settings
     /* EPD */
     int AUTO_GC_INTERVAL = 24; // (times), how often to refresh the EPD in GC mode
 }
+
+namespace DesertOS
+{
+    const char *version = "0.1.0b";
+    const char *build_date = __DATE__;
+    const char *build_time = __TIME__;
+}

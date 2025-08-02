@@ -25,11 +25,11 @@ namespace M_EPDisplay {
 
         switch (mode) {
             case 0: // GC mode
-                Debug("[EPDisplay] Refresh mode: GC");
+                Debug("[EPDisplay] Refresh mode: GC\n");
                 EPD_3IN52_lut_GC();
                 break;
             case 1: // DU mode
-                Debug("[EPDisplay] Refresh mode: DU");
+                Debug("[EPDisplay] Refresh mode: DU\n");
                 EPD_3IN52_lut_DU();
                 break;
         }
@@ -54,7 +54,7 @@ namespace M_EPDisplay {
 
         EPD_3IN52_SendCommand(0x50);
         EPD_3IN52_SendData(0x17);
-        Debug("[EPDisplay] EPD_3IN52 initialized and cleared.");
+        Debug("[EPDisplay] EPD_3IN52 initialized and cleared.\n");
 
         // module initialization
         autorefresh_counter = 0;

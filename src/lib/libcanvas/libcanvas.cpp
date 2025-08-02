@@ -1,7 +1,12 @@
 #include "libcanvas.h"
 #include "src/lib/libepd/EPD_3in52.h"
+#include "src/lib/libfont/libfont.h"
+#include "src/debug.h"
 #include <string.h>
 #include <math.h>
+#include <string>
+
+using namespace std;
 
 namespace libcanvas
 {
@@ -22,6 +27,30 @@ namespace libcanvas
     }
 
     void Canvas::initialize(int width, int height)
+    {
+        // Clean up existing image buffer if it exists
+        if (image)
+        {
+            free(image);
+            image = nullptr;
+        }
+
+        // Set new dimensions
+        this->width = width;
+        this->height = height;
+
+        // Calculate buffer size (each pixel is 1 bit, so divide by 8 and round up)
+        int bufferSize = (width * height + 7) / 8;
+
+        // Allocate and clear the image buffer
+        image = (uint8_t *)malloc(bufferSize);
+        if (image)
+        {
+            memset(image, 0xFF, bufferSize); // Clear to white
+        }
+    }
+
+    void Canvas::initialize2(int width, int height)
     {
         // Clean up existing image buffer if it exists
         if (image)
@@ -386,31 +415,34 @@ namespace libcanvas
      */
     void CanvasContext2D::fillText(const char *text, int x, int y, int maxWidth)
     {
-        // Simplified text rendering - just draw 8x8 character blocks
-        int charWidth = 8, charHeight = 8;
-        int len = strlen(text);
+        wstring wtext(text, text + strlen(text)); // Convert char* to wstring
+        // drawImage(renderFontString(getFontDescriptor("GFT16"), wtext), x, y);
+    }
+    void CanvasContext2D::fillText(string text, int x, int y, int maxWidth)
+    {
+        wstring wtext(text.begin(), text.end()); // Convert string to wstring
+        // drawImage(renderFontString(getFontDescriptor("GFT16"), wtext), x, y);
+    }
+    void CanvasContext2D::fillText(wstring text, int x, int y, int maxWidth)
+    {
+        // drawImage(&(renderFontString(getFontDescriptor("GFT16"), text)), x, y);
 
-        bool pixelValue = fillStyle;
-
-        for (int i = 0; i < len; i++)
-        {
-            char c = text[i];
-            if (c < 32 || c > 126)
-                continue; // Printable ASCII only
-
-            // Simple 8x8 character bitmap (would need font data)
-            for (int cy = 0; cy < charHeight; cy++)
-            {
-                for (int cx = 0; cx < charWidth; cx++)
-                {
-                    // Simplified: draw a basic character pattern
-                    if ((cy == 0 || cy == charHeight - 1 || cx == 0 || cx == charWidth - 1) && c != ' ')
-                    {
-                        _setPixel(x + i * charWidth + cx, y + cy, pixelValue);
-                    }
-                }
-            }
-        }
+        libcanvas::Canvas c2;
+        c2 = renderFontString(getFontDescriptor("GFT16"), text);
+        drawImage(&c2, 0, 0);
+        // Debug("[x] <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n");
+        // Debug("[x] ");
+        // for (int i = 0; i < 16; i++) // each row
+        // {
+        //     for (int j = 0; j < text.length() * 2; j++)
+        //     {
+        //         for (int k = 0; k < 8; k++)
+        //         {
+        //             Debug("%c", (_canvas->image[i * 30 + j] & (1 << (7 - k))) ? '#' : '.');
+        //         }
+        //     }
+        //     Debug("\n[x] ");
+        // }
     }
 
     /**
@@ -419,18 +451,7 @@ namespace libcanvas
      */
     void CanvasContext2D::strokeText(const char *text, int x, int y, int maxWidth)
     {
-        // Save current fillStyle and set to strokeStyle for outline
-        Color originalFillStyle = fillStyle;
-        fillStyle = strokeStyle;
-
-        // Draw text outline by drawing text at slightly offset positions
-        fillText(text, x - 1, y, maxWidth);
-        fillText(text, x + 1, y, maxWidth);
-        fillText(text, x, y - 1, maxWidth);
-        fillText(text, x, y + 1, maxWidth);
-
-        // Restore original fillStyle
-        fillStyle = originalFillStyle;
+        
     }
 
     // SHAPE METHODS
@@ -710,15 +731,50 @@ namespace libcanvas
     /**
      * Scales a canvas by specified factors.
      * Creates new canvas with scaled image data using nearest neighbor.
+     * NOTE: only supports integer scale for simplify reasons.
      */
-    Canvas *scale(Canvas *canvas, float scaleX, float scaleY)
+    Canvas *scale(Canvas *canvas, int factor)
+    {
+        // int w = canvas->width;
+        // int h = canvas->height;
+
+        // Canvas *scaledCanvas = new Canvas(w * factor, h * factor);
+
+        // for (int y = 0; y < h; y++)
+        // {
+        //     for (int x = 0; x < w; x++)
+        //     {
+        //         // Get pixel value from original canvas
+        //         bool pixelValue = canvas->_getPixel(x, y);
+
+        //         // Set the corresponding pixels in the scaled canvas
+        //         for (int dy = 0; dy < factor; dy++)
+        //         {
+        //             for (int dx = 0; dx < factor; dx++)
+        //             {
+        //                 scaledCanvas->_setPixel(x * factor + dx, y * factor + dy, pixelValue);
+        //             }
+        //         }
+        //     }
+        // }
+
+        // return scaledCanvas;
+        return canvas;
+    }
+
+    Canvas *invert(Canvas *canvas)
     {
         if (!canvas || !canvas->image)
             return nullptr;
 
-        // Simplified: return original canvas for ESP32
-        // Full scaling would require memory allocation and interpolation
+        int w = canvas->width;
+        int h = canvas->height;
+
+        for (int i = 0; i < w * h / 8; i++)
+        {
+            canvas->image[i] = ~canvas->image[i]; // Invert each byte
+        }
+
         return canvas;
     }
-
 }

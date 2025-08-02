@@ -1,5 +1,4 @@
-#ifndef SETTINGS_H
-#define SETTINGS_H
+#pragma once
 
 namespace DesertOS::Settings
 {
@@ -14,4 +13,9 @@ namespace DesertOS::Settings
     extern int AUTO_GC_INTERVAL;
 }
 
-#endif
+namespace DesertOS
+{
+    extern const char *version;
+    extern const char *build_date;
+    extern const char *build_time;
+}
