@@ -3,5 +3,6 @@
     "board": "esp32:esp32:esp32",
     "programmer": "esp32:esptool",
     "port": "COM3",
-    "sketch": "DesertOS.ino"
+    "sketch": "DesertOS.ino",
+    "output": "./build"
 }

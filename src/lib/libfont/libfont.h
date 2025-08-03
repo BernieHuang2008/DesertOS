@@ -1,9 +1,8 @@
-#pragma once
+#ifndef LIBFONT_LIBFONT_H
+#define LIBFONT_LIBFONT_H
 
 #include "src/lib/libcanvas/libcanvas.h"
 #include "libgft/libgft.h"
-#include <SD.h>
-#include <FS.h>
 
 #include <string.h>
 #include <string>
@@ -40,3 +39,5 @@ extern FontDescriptor Font12; // Example & Reserve Font12
 
 FontDescriptor getFontDescriptor(const char *fontName);
 libcanvas::Canvas renderFontString(FontDescriptor fontDesc, wstring str);
+
+#endif

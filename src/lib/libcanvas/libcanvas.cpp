@@ -46,32 +46,15 @@ namespace libcanvas
         image = (uint8_t *)malloc(bufferSize);
         if (image)
         {
+            Debug("[Canvas] Memory allocated. (Memory: %ld/%ld)\n", heap_caps_get_free_size(MALLOC_CAP_DEFAULT), heap_caps_get_total_size(MALLOC_CAP_DEFAULT));
             memset(image, 0xFF, bufferSize); // Clear to white
         }
-    }
-
-    void Canvas::initialize2(int width, int height)
-    {
-        // Clean up existing image buffer if it exists
-        if (image)
+#ifdef DEBUG
+        else
         {
-            free(image);
-            image = nullptr;
+            Debug("[Canvas] Failed to allocate memory for image buffer\n");
         }
-
-        // Set new dimensions
-        this->width = width;
-        this->height = height;
-
-        // Calculate buffer size (each pixel is 1 bit, so divide by 8 and round up)
-        int bufferSize = (width * height + 7) / 8;
-
-        // Allocate and clear the image buffer
-        image = (uint8_t *)malloc(bufferSize);
-        if (image)
-        {
-            memset(image, 0xFF, bufferSize); // Clear to white
-        }
+#endif
     }
 
     bool Canvas::isInitialized() const
@@ -100,7 +83,7 @@ namespace libcanvas
         // Initialize default properties
         fillStyle = Color::BLACK;
         strokeStyle = Color::BLACK;
-        font = "10px sans-serif";
+        font = "GFT16";
         lineDashOffset = 0;
         lineWidth = 1;
 
@@ -413,45 +396,28 @@ namespace libcanvas
      * Fills text at specified position with current fillStyle.
      * Simplified bitmap text rendering for monospace characters.
      */
-    void CanvasContext2D::fillText(const char *text, int x, int y, int maxWidth)
+    void CanvasContext2D::fillText(const char *text, int x, int y)
     {
         wstring wtext(text, text + strlen(text)); // Convert char* to wstring
-        // drawImage(renderFontString(getFontDescriptor("GFT16"), wtext), x, y);
+        fillText(wtext, x, y);
     }
-    void CanvasContext2D::fillText(string text, int x, int y, int maxWidth)
+    void CanvasContext2D::fillText(string text, int x, int y)
     {
         wstring wtext(text.begin(), text.end()); // Convert string to wstring
-        // drawImage(renderFontString(getFontDescriptor("GFT16"), wtext), x, y);
+        fillText(wtext, x, y);
     }
-    void CanvasContext2D::fillText(wstring text, int x, int y, int maxWidth)
+    void CanvasContext2D::fillText(wstring text, int x, int y)
     {
-        // drawImage(&(renderFontString(getFontDescriptor("GFT16"), text)), x, y);
+        libcanvas::Canvas c2 = renderFontString(getFontDescriptor(font), text);
 
-        libcanvas::Canvas c2;
-        c2 = renderFontString(getFontDescriptor("GFT16"), text);
-        drawImage(&c2, 0, 0);
-        // Debug("[x] <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n");
-        // Debug("[x] ");
-        // for (int i = 0; i < 16; i++) // each row
-        // {
-        //     for (int j = 0; j < text.length() * 2; j++)
-        //     {
-        //         for (int k = 0; k < 8; k++)
-        //         {
-        //             Debug("%c", (_canvas->image[i * 30 + j] & (1 << (7 - k))) ? '#' : '.');
-        //         }
-        //     }
-        //     Debug("\n[x] ");
-        // }
-    }
+        // color
+        if (fillStyle == Color::BLACK)
+        {
+            invert(&c2);
+        }
 
-    /**
-     * Strokes text outline at specified position with current strokeStyle.
-     * Simplified implementation drawing text outline.
-     */
-    void CanvasContext2D::strokeText(const char *text, int x, int y, int maxWidth)
-    {
-        
+        drawImage(&c2, (x / 8) * 8, y);
+        // delete &c2;
     }
 
     // SHAPE METHODS
@@ -725,40 +691,6 @@ namespace libcanvas
 
         // Simplified: return original canvas for ESP32
         // Full rotation would require complex matrix operations
-        return canvas;
-    }
-
-    /**
-     * Scales a canvas by specified factors.
-     * Creates new canvas with scaled image data using nearest neighbor.
-     * NOTE: only supports integer scale for simplify reasons.
-     */
-    Canvas *scale(Canvas *canvas, int factor)
-    {
-        // int w = canvas->width;
-        // int h = canvas->height;
-
-        // Canvas *scaledCanvas = new Canvas(w * factor, h * factor);
-
-        // for (int y = 0; y < h; y++)
-        // {
-        //     for (int x = 0; x < w; x++)
-        //     {
-        //         // Get pixel value from original canvas
-        //         bool pixelValue = canvas->_getPixel(x, y);
-
-        //         // Set the corresponding pixels in the scaled canvas
-        //         for (int dy = 0; dy < factor; dy++)
-        //         {
-        //             for (int dx = 0; dx < factor; dx++)
-        //             {
-        //                 scaledCanvas->_setPixel(x * factor + dx, y * factor + dy, pixelValue);
-        //             }
-        //         }
-        //     }
-        // }
-
-        // return scaledCanvas;
         return canvas;
     }
 

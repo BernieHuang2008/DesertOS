@@ -1,3 +1,4 @@
+#include <SD.h>
 #include "src/lib/libepd/DEV_Config.h"
 #include "src/lib/libepd/EPD_3in52.h"
 #include "src/lib/libcanvas/libcanvas.h"
@@ -27,6 +28,9 @@ void setup()
     EPD_3IN52_SendCommand(0x50);
     EPD_3IN52_SendData(0x17);
     Debug("[info] EPD initialized.\n");
+
+    // init SD
+    SD.begin();
 
     // Module Init
     DesertOS::loadModule(&M_MorseListen::module);

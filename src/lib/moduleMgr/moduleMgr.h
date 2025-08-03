@@ -48,6 +48,8 @@ namespace DesertOS
 
     void loadModule(Module *module);
     void unloadModule(Module *module);
+
+    extern Module *currApp;
 };
 
 #endif

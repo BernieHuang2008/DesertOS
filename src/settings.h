@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SETTINGS_H
+#define SETTINGS_H
 
 namespace DesertOS::Settings
 {
@@ -19,3 +20,5 @@ namespace DesertOS
     extern const char *build_date;
     extern const char *build_time;
 }
+
+#endif

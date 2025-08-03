@@ -1,5 +1,6 @@
 #ifndef LIBCANVAS_H
 #define LIBCANVAS_H
+
 #include <stdint.h>
 #include <string>
 
@@ -30,7 +31,6 @@ namespace libcanvas
         ~Canvas();
 
         void initialize(int width, int height);
-        void initialize2(int width, int height);
         bool isInitialized() const;
         void upload();
 
@@ -56,7 +56,7 @@ namespace libcanvas
         // Properties
         Color fillStyle;
         Color strokeStyle;
-        std::string font;
+        const char *font;
         int lineDashOffset;
         int lineWidth;
 
@@ -77,10 +77,9 @@ namespace libcanvas
         void roundRect(int x, int y, int width, int height, float radius);
 
         // 2. Text-related methods
-        void fillText(const char *text, int x, int y, int maxWidth = -1);
-        void fillText(string text, int x, int y, int maxWidth = -1);
-        void fillText(wstring text, int x, int y, int maxWidth = -1);
-        void strokeText(const char *text, int x, int y, int maxWidth = -1);
+        void fillText(const char *text, int x, int y);
+        void fillText(string text, int x, int y);
+        void fillText(wstring text, int x, int y);
 
         // 3. Shape-related methods (direct drawing)
         void clearRect(int x, int y, int width, int height);
@@ -97,7 +96,7 @@ namespace libcanvas
     };
 
     Canvas *rotate(Canvas *canvas, int angle);
-    Canvas *scale(Canvas *canvas, float scaleX, float scaleY);
+    Canvas *invert(Canvas *canvas);
 };
 
 #endif

@@ -1,4 +1,5 @@
 #include "moduleMgr.h"
+#include "src/debug.h"
 
 using namespace DesertOS;
 
@@ -36,11 +37,14 @@ void DesertOS::loadModule(Module *module)
 
 void DesertOS::unloadModule(Module *module)
 {
-    // DeInitialize the module
-    if (module->deinit != nullptr)
+    if (module == nullptr)
     {
-        module->deinit();
+        Debug("[ModuleMgr] Unload failed: Module is null.\n");
+        return;
     }
+
+    // DeInitialize the module
+    module->deinit();
 
     // Remove listeners from the global listener list
     for (int i = 0; i < module->listenerCount; i++)
@@ -108,3 +112,6 @@ void DesertOS::chainlist_remove(EventListener *thisNode)
     thisNode->prev = nullptr;
     thisNode->next = nullptr;
 }
+
+
+Module *DesertOS::currApp = nullptr; // Current application module

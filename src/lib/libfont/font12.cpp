@@ -38,12 +38,30 @@
 /* Includes ------------------------------------------------------------------*/
 #include "libfont.h"
 #include "font12.h"
+#include <string>
 
 //
 //  Font data for Courier New 12pt
 //
 
-// TODO
+void render_fontdefault(std::wstring str, uint8_t *image, int charWidth)
+{
+	// This is a placeholder function. The actual rendering logic should be implemented here.
+	// For now, we will just fill the image with a default pattern.
+	for (int i = 0; i < str.length(); i++)
+	{
+		if (str[i] > 128)
+		{
+			str[i] = '?'; // Replace non-ASCII characters with '?'
+		}
+
+		for (int ln = 0; ln < 12; ln++)
+		{
+			image[(charWidth * str.length()) * ln + charWidth * i] = Font12_Table[(str[i] - 32) * 12 + ln];
+		}
+	}
+}
+
 const uint8_t Font12_Table[] =
 	{
 		// @0 ' ' (7 pixels wide)
@@ -285,9 +303,9 @@ const uint8_t Font12_Table[] =
 		0x00, //
 
 		// @204 '1' (7 pixels wide)
-		0x00, //
+		0x00, //     
 		0x30, //   ##
-		0x10, //    #
+		0x50, //  # #
 		0x10, //    #
 		0x10, //    #
 		0x10, //    #
@@ -1119,7 +1137,7 @@ const uint8_t Font12_Table[] =
 		0x10, //    #
 		0x10, //    #
 		0x10, //    #
-		0x7C, //  #####
+		0x1C, //    ###
 		0x00, //
 		0x00, //
 		0x00, //

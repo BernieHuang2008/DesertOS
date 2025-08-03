@@ -1,12 +1,8 @@
 #include "main.h"
 #include "src/lib/libmorse/libmorse.h"
-#include "src/lib/libcanvas/libcanvas.h"
-#include "src/lib/libfont/libfont.h"
 #include "src/debug.h"
-#include <SD.h>
 
-#include "src/lib/libepd/DEV_Config.h"
-#include "src/lib/libepd/EPD_3in52.h"
+#include "src/modules/app_settings/main.h"
 
 uint8_t *HGIMG;
 
@@ -22,18 +18,22 @@ namespace M_MorseCmd
             {
                 Debug("[MorseCmd] Command: %s\n", result->decodedMessage.c_str());
                 // Handle command
-                libcanvas::Canvas canvas;
-                canvas.initialize(EPD_3IN52_WIDTH, EPD_3IN52_HEIGHT);
-                auto ctx = canvas.getContext2D();
-
-                wstring str = L"黄瓜你好你好你很好";
-                libcanvas::Canvas c2;
-                c2 = renderFontString(getFontDescriptor("GFT16"), str);
-                ctx->drawImage(&c2, 0, 0);
-                // ctx->fillStyle = libcanvas::Color::BLACK;
-                // ctx->fillText(str, 0, 0, -1);
-                canvas.upload();
-                DesertOS::triggerEvent(DesertOS::Event::EPDISPLAY_REFRESH, 0);
+                if (result->decodedMessage == "/SET")
+                {
+                    Debug("[MorseCmd] Executing command: SET\n");
+                    if (DesertOS::currApp != &M_APP_SETTINGS::module)
+                    {
+                        DesertOS::unloadModule(DesertOS::currApp);
+                        DesertOS::currApp = &M_APP_SETTINGS::module;
+                        DesertOS::loadModule(DesertOS::currApp);
+                    }
+                }
+                else if (result->decodedMessage == "/QUIT" || result->decodedMessage == "/Q")
+                {
+                    Debug("[MorseCmd] Executing command: QUIT\n");
+                    DesertOS::unloadModule(DesertOS::currApp);
+                    DesertOS::currApp = nullptr;
+                }
             }
         }
     }
@@ -46,7 +46,6 @@ namespace M_MorseCmd
 
     void init()
     {
-        SD.begin();
     }
 
     void deinit()
