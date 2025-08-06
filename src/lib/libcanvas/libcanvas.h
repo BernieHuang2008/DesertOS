@@ -33,6 +33,7 @@ namespace libcanvas
         void initialize(int width, int height);
         bool isInitialized() const;
         void upload();
+        void add_info_bar(wstring title);
 
         CanvasContext2D *getContext2D();
     };

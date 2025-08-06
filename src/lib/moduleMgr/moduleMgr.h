@@ -9,6 +9,7 @@ namespace DesertOS
         MAIN_LOOP,
         ON_MORSE_INPUT,
         EPDISPLAY_REFRESH,
+        ON_BACK_CMD,
 
         __length
     };

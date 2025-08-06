@@ -39,14 +39,6 @@ namespace M_APP_SETTINGS
                 result->decodedMessage = "666"; // reset to success code
             }
 
-            if (result->decodedMessage == "BACK" || result->decodedMessage == "B")
-            {
-                Debug("[AppSettings] Going back to HOME page\n");
-                currPage = PAGE::HOME;
-                draw_main_ui();
-                return;
-            }
-
             if (currPage == PAGE::HOME)
             {
                 Debug("[AppSettings] Selecting option '%s' in HOME page\n", result->decodedMessage.c_str());
@@ -85,12 +77,21 @@ namespace M_APP_SETTINGS
             }
         }
     }
+
+    void back_to_home(void *data)
+    {
+        Debug("[AppSettings] Going back to HOME page from BACK command\n");
+        currPage = PAGE::HOME;
+        draw_main_ui();
+    }
 }
 
 namespace M_APP_SETTINGS
 {
     DesertOS::EventListener listeners[] = {
-        {DesertOS::Event::ON_MORSE_INPUT, morse_callback, nullptr, nullptr}};
+        {DesertOS::Event::ON_MORSE_INPUT, morse_callback, nullptr, nullptr},
+        {DesertOS::Event::ON_BACK_CMD, back_to_home, nullptr, nullptr}
+    };
 
     void init()
     {
@@ -108,5 +109,5 @@ namespace M_APP_SETTINGS
         init,
         deinit,
         listeners,
-        1};
+        2};
 }

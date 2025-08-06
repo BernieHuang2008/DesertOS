@@ -1,4 +1,5 @@
 #include <SD.h>
+#include "src/lib/libds1302/libds1302.h"
 #include "src/lib/libepd/DEV_Config.h"
 #include "src/lib/libepd/EPD_3in52.h"
 #include "src/lib/libcanvas/libcanvas.h"
@@ -18,6 +19,18 @@ void setup()
     Debug("[info] Build Time: %s\n", DesertOS::build_time);
     Debug("\n");
     Debug("[info] DesertOS initializing...\n");
+
+    // init ds1302 rtc
+    pinMode(DS1302_RST_PIN, OUTPUT);
+    pinMode(DS1302_IO_PIN, OUTPUT);
+    pinMode(DS1302_SCK_PIN, OUTPUT);
+    delay(50);     // 等待系统稳定
+    ds1302_init(); // DS1302初始化
+    delay(10);
+    Debug("[info] DS1302 Real Time Clock initialized.\n");
+    time_t t = ds1302_read_time();
+    Debug("[info] Current time: %s\n", ctime(&t));
+
     // init EPD
     EPD_3IN52_Init();
 

@@ -16,19 +16,16 @@ void M_APP_SETTINGS::draw_main_ui()
     canvas.initialize(EPD_3IN52_WIDTH, EPD_3IN52_HEIGHT);
     auto ctx = canvas.getContext2D();
 
-    // title
-    ctx->fillStyle = libcanvas::Color::WHITE;
-    ctx->fillText("   Settings    ", 0, 16);
-
     // options
     ctx->fillStyle = libcanvas::Color::BLACK;
     ctx->font = "font12";
-    ctx->fillText("1.Morse Input Options", 0, 46);
-    ctx->fillText("2.EPD Options", 0, 66);
-    ctx->fillText("3.System Info", 0, 86);
-    ctx->fillText("4.System Version", 0, 106);
+    ctx->fillText("1.Morse Input Options", 0, 30);
+    ctx->fillText("2.EPD Options", 0, 50);
+    ctx->fillText("3.System Info", 0, 70);
+    ctx->fillText("4.System Version", 0, 90);
 
     // upload
+    canvas.add_info_bar(L"设置");
     canvas.upload();
     DesertOS::triggerEvent(DesertOS::Event::EPDISPLAY_REFRESH, 2);
 }
@@ -42,8 +39,7 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_morse(int highlight)
     auto ctx = canvas.getContext2D();
 
     // title
-    ctx->fillStyle = libcanvas::Color::WHITE;
-    ctx->fillText("Morse Input Options", 0, 16);
+    canvas.add_info_bar(L"设置-摩斯输入");
 
     // options
     ctx->fillStyle = libcanvas::Color::BLACK;
@@ -61,7 +57,7 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_morse(int highlight)
         } else {
             ctx->fillStyle = libcanvas::Color::BLACK; // Normal color for other options
         }
-        ctx->fillText(list[i], 0, 46 + i * 20);
+        ctx->fillText(list[i], 0, 30 + i * 20);
     }
 
     return canvas;
@@ -76,8 +72,7 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_epd(int highlight)
     auto ctx = canvas.getContext2D();
 
     // title
-    ctx->fillStyle = libcanvas::Color::WHITE;
-    ctx->fillText("  EPD Options ", 0, 16);
+    canvas.add_info_bar(L"设置-EPD");
 
     // options
     ctx->fillStyle = libcanvas::Color::BLACK;
@@ -91,7 +86,7 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_epd(int highlight)
         } else {
             ctx->fillStyle = libcanvas::Color::BLACK; // Normal color for other options
         }
-        ctx->fillText(list[i], 0, 46 + i * 20);
+        ctx->fillText(list[i], 0, 30 + i * 20);
     }
 
     return canvas;
@@ -106,15 +101,20 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_system_info()
     auto ctx = canvas.getContext2D();
 
     // title
-    ctx->fillStyle = libcanvas::Color::WHITE;
-    ctx->fillText("  System Info ", 0, 16);
+    canvas.add_info_bar(L"设置-系统信息");
 
     // info
     ctx->fillStyle = libcanvas::Color::BLACK;
     ctx->font = "font12";
-    ctx->fillText("Version:    " + string(DesertOS::version), 0, 46);
-    ctx->fillText("Build Date: " + string(DesertOS::build_date), 0, 66);
-    ctx->fillText("Build Time: " + string(DesertOS::build_time), 0, 86);
+    ctx->fillText("System:     Desert OS", 0, 30);
+    ctx->fillText("Version:    v" + string(DesertOS::version), 0, 50);
+    ctx->fillText("Build Date: " + string(DesertOS::build_date), 0, 70);
+    ctx->fillText("Build Time: " + string(DesertOS::build_time), 0, 90);
+    #ifdef DEBUG
+    ctx->fillText("Debug Mode: ON", 0, 110);
+    #else
+    ctx->fillText("Debug Mode: OFF", 0, 110);
+    #endif
 
     return canvas;
 }
@@ -128,14 +128,13 @@ libcanvas::Canvas M_APP_SETTINGS::draw_option_system_version()
     auto ctx = canvas.getContext2D();
 
     // title
-    ctx->fillStyle = libcanvas::Color::WHITE;
-    ctx->fillText("System Version ", 0, 16);
+    canvas.add_info_bar(L"设置-系统信息");
 
     // version info
     ctx->fillStyle = libcanvas::Color::BLACK;
     ctx->font = "font12";
     ctx->fillText("System:     Desert OS", 0, 46);
-    ctx->fillText("Version: " + string(DesertOS::version), 0, 66);
+    ctx->fillText("Version:    v" + string(DesertOS::version), 0, 66);
     ctx->fillText("Build Date: " + string(DesertOS::build_date), 0, 86);
     ctx->fillText("Build Time: " + string(DesertOS::build_time), 0, 106);
 

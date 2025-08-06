@@ -1,4 +1,5 @@
 #include "libcanvas.h"
+#include "src/lib/libds1302/libds1302.h"
 #include "src/lib/libepd/EPD_3in52.h"
 #include "src/lib/libfont/libfont.h"
 #include "src/debug.h"
@@ -7,6 +8,8 @@
 #include <string>
 
 using namespace std;
+
+#define spacex(x) ()
 
 namespace libcanvas
 {
@@ -65,6 +68,35 @@ namespace libcanvas
     void Canvas::upload()
     {
         EPD_3IN52_display(image);
+    }
+
+    void Canvas::add_info_bar(wstring title)
+    {
+        auto ctx = getContext2D();
+        ctx->fillStyle = Color::WHITE;
+
+        // 1. Draw Title
+        ctx->font = "GFT16";
+        wstring text = L"";
+        // align to center
+        for (int i=0;i<(15-title.length())/2;i++)
+        {
+            text += L" ";
+        }
+        text += title;
+        for (int i=0;i<(15-title.length())/2+1;i++)
+        {
+            text += L" ";   // overflow will be ignored.
+        }
+        ctx->fillText(text, 0, 0);
+
+        // 2. Draw Time
+        ctx->font = "font12";
+        time_t now = ds1302_read_time();
+        char timeBuffer[6];
+        strftime(timeBuffer, sizeof(timeBuffer), "%H:%M", localtime(&now));
+        Debug("[Canvas] Current time: %s\n", timeBuffer);
+        ctx->fillText(timeBuffer, 0, 2);
     }
 
     CanvasContext2D *Canvas::getContext2D()
